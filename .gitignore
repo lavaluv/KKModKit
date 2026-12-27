@@ -1,0 +1,12 @@
+.tools/
+.reference/
+.sandbox/
+dist/
+obj/
+bin/
+.vs/
+*.user
+*.local
+*.log
+*.zip
+hotdist/

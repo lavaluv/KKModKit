@@ -1,0 +1,39 @@
+<Project>
+  <ItemGroup Condition="'$(CheckPlugins)' == 'true'">
+    <Content Update="@(Content)" CopyToOutputDirectory="Never" />
+  </ItemGroup>
+  <!-- 把项目 .csproj 中声明的 <PluginReference Include="..."/> 转成对游戏 BepInEx\plugins 下真实 DLL 的只读引用。
+       必须放在 .targets（在项目正文之后导入），否则看不到项目里声明的 PluginReference 项。 -->
+  <ItemGroup Condition="'@(PluginReference)' != ''">
+    <Reference Include="@(PluginReference->'$(GamePluginsDir)\%(Identity)')">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 构建前校验：游戏与 BepInEx 的必要引用必须存在，报错信息直白一些 -->
+  <Target Name="CheckGameReferences" BeforeTargets="BeforeBuild">
+    <Error Condition="'%(PluginReference.Identity)' != '' and !Exists('$(GamePluginsDir)\%(PluginReference.Identity)')"
+           Text="缺少插件依赖 $(GamePluginsDir)\%(PluginReference.Identity)" />
+    <Error Condition="!Exists('$(GameManagedDir)\Assembly-CSharp.dll')"
+           Text="找不到游戏程序集: $(GameManagedDir)\Assembly-CSharp.dll 。请确认游戏根目录（当前 GameDir=$(GameDir)），或设置环境变量 KK_GAME_DIR 指向正确的游戏目录。" />
+    <Error Condition="!Exists('$(BepInExCoreDir)\BepInEx.dll')"
+           Text="找不到 BepInEx: $(BepInExCoreDir)\BepInEx.dll 。请确认 GameDir=$(GameDir) 下已安装 BepInEx 5。" />
+    <Error Condition="!Exists('$(BepInExCoreDir)\0Harmony.dll')"
+           Text="找不到 Harmony: $(BepInExCoreDir)\0Harmony.dll 。请确认 GameDir=$(GameDir) 下已安装 BepInEx 5.4.x。" />
+  </Target>
+
+  <!-- 与 KK_Plugins / BepisPlugins 相同：除插件自身外，不把任何被引用的 DLL 复制到输出目录 -->
+  <Target Name="SkipAllRefs" AfterTargets="ResolveReferences">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- 删除插件用不到的 .deps.json，保持 dist\<项目名>\ 里只有插件 DLL -->
+  <Target Name="RemoveDepsJson" AfterTargets="Build">
+    <ItemGroup>
+      <_UselessDepsJson Include="$(OutputPath)*.deps.json" />
+    </ItemGroup>
+    <Delete Files="@(_UselessDepsJson)" />
+  </Target>
+</Project>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\obj\sandbox-tools\$(MSBuildProjectName)\</OutputPath>
+  </PropertyGroup>
+</Project>

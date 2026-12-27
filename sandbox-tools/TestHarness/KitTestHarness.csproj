@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\obj\sandbox-tools\$(MSBuildProjectName)\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup><Reference Include="Mono.Cecil"><HintPath>$(BepInExCoreDir)\Mono.Cecil.dll</HintPath><Private>false</Private></Reference></ItemGroup>
+</Project>

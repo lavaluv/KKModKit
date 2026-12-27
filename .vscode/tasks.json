@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "KKModKit: setup",
+      "type": "shell",
+      "command": ".\\setup.cmd",
+      "args": [],
+      "problemMatcher": []
+    },
+    {
+      "label": "KKModKit: new-plugin",
+      "type": "shell",
+      "command": ".\\new-plugin.cmd",
+      "args": [
+        "${input:project}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "KKModKit: build",
+      "type": "shell",
+      "command": ".\\build.cmd",
+      "args": [
+        "-Project",
+        "${input:project}"
+      ],
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "KKModKit: test",
+      "type": "shell",
+      "command": ".\\test.cmd",
+      "args": [
+        "${input:project}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "KKModKit: package",
+      "type": "shell",
+      "command": ".\\package.cmd",
+      "args": [
+        "${input:project}"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "project",
+      "type": "promptString",
+      "description": "Project name"
+    }
+  ]
+}

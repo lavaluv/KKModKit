@@ -1,0 +1,16 @@
+<Project DefaultTargets="Build">
+  <PropertyGroup>
+    <PluginTarget Condition="'$(PluginTarget)' == ''">Build</PluginTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <Plugin Include="../src/*/*.csproj" Condition="'$(PluginName)' == ''" />
+    <Plugin Include="../src/*/$(PluginName).csproj" Condition="'$(PluginName)' != ''" />
+  </ItemGroup>
+  <Target Name="Restore">
+    <Error Condition="'@(Plugin)' == ''" Text="No matching plugin projects." />
+    <MSBuild Projects="@(Plugin)" Targets="Restore" BuildInParallel="true" />
+  </Target>
+  <Target Name="Build">
+    <MSBuild Projects="@(Plugin)" Targets="$(PluginTarget)" BuildInParallel="true" />
+  </Target>
+</Project>
